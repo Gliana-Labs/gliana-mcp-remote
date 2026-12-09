@@ -64,8 +64,8 @@ class GlianaTools {
         'utility and data tools. No signup or API key; paid calls settle from your own wallet over MPP/x402. ' +
         'list_models to browse the catalog, get_price to quote, get_schema for a model’s inputs, list_tools for the ' +
         'utility tools. Some of those are FREE and run right here via run_free_tool (Indonesian wilayah, prayer times, ' +
-        'NIK verification). Paid generation runs in the local npx server (see how_to_generate) so your wallet key never ' +
-        'leaves your machine.',
+        'NIK verification). Paid generation and Drakmoat security scans run in the local npx server (see how_to_generate) ' +
+        'so your keys never leave your machine.',
     },
   );
 
@@ -311,6 +311,10 @@ class GlianaTools {
           'The local server also has `tool` (every paid utility endpoint — call list_tools here for the live list with ' +
           'prices and input shapes, rather than trusting a list written into this text) and `recipe` (multi-model ' +
           'pipelines: image-to-video[-hd|-audio]) — same wallet, pay-per-call.\n\n' +
+          // Drakmoat (2026-12-09): account-scoped, so only the local server can run them; never ask for a key here.
+          'Security (Drakmoat) is local-only too and needs GLIANA_API_KEY (a gk_ key from https://dashboard.glianalabs.com): ' +
+          'security_verify_domain, security_deep_scan (shows the price and terms first; accept only after the user agrees), ' +
+          'security_scan_result and security_fix_guide scan a site the user owns and give fixes for its stack.\n\n' +
           'File inputs (image/video/audio — e.g. image-to-video, or video-to-video `video_uri`) take a public ' +
           'URL. Upload a local file with POST https://api.glianalabs.com/v1/media (raw body + Content-Type, ≤40MB) ' +
           'to get one. Array file fields (e.g. `images`, `reference_images` for multi-reference models) take an ' +
